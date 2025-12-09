@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "root",
+    "password": "Root",
+    "database": "military_asset_management",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "test": {
+    "username": "root",
+    "password": "Root",
+    "database": "military_asset_management",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "production": {
+    "username": "root",
+    "password": "Root",
+    "database": "military_asset_management",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  }
+}

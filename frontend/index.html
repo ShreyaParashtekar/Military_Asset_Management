@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Military Asset Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-6">Military Asset Management</h1>
+
+        <!-- Login Form -->
+        <div id="login-form" class="max-w-md bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-semibold mb-4">Login</h2>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="username" required
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border"
+                        value="admin@example.com" aria-required="true">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border" value="admin123"
+                        aria-required="true">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700">
+                    Login
+                </button>
+            </form>
+        </div>
+
+        <!-- User Info (initially hidden) -->
+        <div id="user-info" class="hidden mt-8 max-w-md bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-semibold mb-4">Welcome, <span id="username"></span>!</h2>
+            <p>Email: <span id="user-email"></span></p>
+            <p>Role: <span id="user-role"></span></p>
+
+            <!-- Add Asset Form -->
+            <div class="mt-6 bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-xl font-semibold mb-4">Add New Asset</h3>
+                <form id="addAssetForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="asset-name" class="block text-sm font-medium text-gray-700">Asset Name</label>
+                            <input type="text" id="asset-name" name="assetName" autocomplete="off" required
+                                aria-required="true"
+                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                        </div>
+                        <div>
+                            <label for="asset-type" class="block text-sm font-medium text-gray-700">Type</label>
+                            <select id="asset-type" name="assetType" required aria-required="true"
+                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                                <option value="">Select Type</option>
+                                <option value="vehicle">Vehicle</option>
+                                <option value="equipment">Equipment</option>
+                                <option value="weapon">Weapon</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="asset-description"
+                            class="block text-sm font-medium text-gray-700">Description</label>
+                        <textarea id="asset-description" name="assetDescription" rows="2" autocomplete="off"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border"
+                            aria-describedby="asset-description-help"></textarea>
+                        <p id="asset-description-help" class="mt-1 text-sm text-gray-500">Enter a brief description of
+                            the asset</p>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700">
+                            Add Asset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="mt-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">Dashboard Overview</h3>
+                    <div class="flex items-center space-x-4">
+                        <a href="assets.html" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                            View All Assets <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                        <button id="refresh-stats" class="text-blue-600 hover:text-blue-800" title="Refresh Stats">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <a href="assets.html" id="assets-link"
+                        class="block bg-white p-4 rounded shadow hover:shadow-md transition-all hover:bg-blue-50 border border-transparent hover:border-blue-200">
+                        <h3 class="font-semibold text-gray-700">Total Assets</h3>
+                        <p class="text-2xl font-bold text-blue-600" id="total-assets">0</p>
+                        <p class="text-sm text-gray-500 mt-1">Click to manage assets</p>
+                    </a>
+                    <div class="bg-white p-4 rounded shadow">
+                        <h3 class="font-semibold">Active Users</h3>
+                        <p class="text-2xl" id="active-users">1</p>
+                    </div>
+                    <div class="bg-white p-4 rounded shadow">
+                        <h3 class="font-semibold">Pending Requests</h3>
+                        <p class="text-2xl" id="pending-requests">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="logout-btn" class="mt-8 bg-red-500 text-white py-2 px-4 rounded-md hover:bg-red-600">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:5000/api';
+
+        // Check for existing token on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            if (token) {
+                showUserInfo();
+            }
+        });
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Login failed');
+                }
+
+                // Save token and show user info
+                localStorage.setItem('token', data.token);
+                showUserInfo();
+
+            } catch (error) {
+                alert(error.message || 'Login failed');
+            }
+        });
+
+        // Logout Handler
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('user-info').classList.add('hidden');
+        });
+
+        // Fetch and display user info
+        async function showUserInfo() {
+            try {
+                const token = localStorage.getItem('token');
+
+                // Fetch user info
+                const userResponse = await fetch(`${API_BASE_URL}/auth/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!userResponse.ok) {
+                    throw new Error('Failed to fetch user data');
+                }
+
+                const user = await userResponse.json();
+
+                // Update UI
+                document.getElementById('username').textContent = user.username;
+                document.getElementById('user-email').textContent = user.email;
+                document.getElementById('user-role').textContent = user.role;
+
+                // Show user info and hide login form
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('user-info').classList.remove('hidden');
+
+                // Fetch and display dashboard stats
+                await fetchDashboardStats(token);
+
+            } catch (error) {
+                console.error('Error:', error);
+                localStorage.removeItem('token');
+                alert('Session expired. Please login again.');
+            }
+        }
+
+        // Fetch and display dashboard statistics
+        async function fetchDashboardStats(token) {
+            try {
+                // Show loading state
+                document.getElementById('total-assets').textContent = '...';
+                document.getElementById('active-users').textContent = '...';
+                document.getElementById('pending-requests').textContent = '...';
+
+                const response = await fetch(`${API_BASE_URL}/dashboard/stats`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch dashboard stats');
+                }
+
+                const data = await response.json();
+
+                // Update the UI with the fetched data
+                if (data.success) {
+                    document.getElementById('total-assets').textContent = data.data.totalAssets || 0;
+                    document.getElementById('active-users').textContent = data.data.activeUsers || 0;
+                    document.getElementById('pending-requests').textContent = data.data.pendingRequests || 0;
+                }
+            } catch (error) {
+                console.error('Error fetching dashboard stats:', error);
+                // Optionally show an error message to the user
+                document.getElementById('total-assets').textContent = 'Error';
+                document.getElementById('active-users').textContent = 'Error';
+                document.getElementById('pending-requests').textContent = 'Error';
+            }
+        }
+
+        // Add Asset Form Handler
+        document.getElementById('addAssetForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('Please login again');
+                return;
+            }
+
+            const name = document.getElementById('asset-name').value;
+            const type = document.getElementById('asset-type').value;
+            const description = document.getElementById('asset-description').value;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/assets', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        name,
+                        type,
+                        description,
+                        status: 'available'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to add asset');
+                }
+
+                // Reset form
+                document.getElementById('addAssetForm').reset();
+
+                // Show success message
+                alert('Asset added successfully!');
+
+                // Refresh the dashboard stats
+                await fetchDashboardStats(token);
+
+            } catch (error) {
+                console.error('Error adding asset:', error);
+                alert(error.message || 'Failed to add asset');
+            }
+        });
+
+        // Refresh stats button handler
+        document.getElementById('refresh-stats').addEventListener('click', async () => {
+            const token = localStorage.getItem('token');
+            if (token) {
+                await fetchDashboardStats(token);
+            }
+        });
+
+        // Handle assets link click
+        const assetsLink = document.getElementById('assets-link');
+        if (assetsLink) {
+            assetsLink.addEventListener('click', (e) => {
+                // e.preventDefault();
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    e.preventDefault();
+                    alert('Please login first');
+                    return;
+                }
+                // Store the token in session storage for the assets page
+                sessionStorage.setItem('authToken', token);
+                window.location.href = './assets.html';
+            });
+        }
+    </script>
+</body>
+
+</html>
